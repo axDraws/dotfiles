@@ -1,0 +1,22 @@
+# ─ Kitty Config ─
+
+# Fuente (instala Nerd Font antes)
+font_family      JetBrainsMono Nerd Font
+font_size        12.5
+
+# Tema oscuro grimdark
+foreground       #f8f8f2
+background       #1e1e2e
+cursor           #ff5555
+
+# Transparencia y blur (picom o Kwin)
+background_opacity 0.85
+
+# Padding
+window_padding_width 10
+
+# Scroll
+scrollback_lines 10000
+map ctrl+shift+up scroll_line_up
+map ctrl+shift+down scroll_line_down
+

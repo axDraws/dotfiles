@@ -1,0 +1,133 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Alexays/Waybar/master/schemas/waybar.schema.json",
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 4,
+  "margin-bottom": 4,
+  "margin-left": 4,
+  "margin-right": 4,
+  "spacing": 8,
+
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "network",
+    "pulseaudio",
+    "custom/cava",
+    "cpu",
+    "memory",
+    "battery",
+    "custom/notifications",
+    "custom/powermenu",
+    "tray"
+  ],
+
+  "hyprland/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "persistent_workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    }
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 50,
+    "separator": false,
+    "rewrite": {
+      "(.*) - Mozilla Firefox": "🌎 $1",
+      "(.*) - Visual Studio Code": " $1",
+      "(.*) - Discord": " $1"
+    }
+  },
+
+  "clock": {
+    "format": "{:%H:%M | %d/%m/%Y}",
+    "tooltip-format": "<big>{:%A, %d %B %Y}</big>\n<small>Zona horaria: {:%Z}</small>",
+    "interval": 30
+  },
+
+  "battery": {
+    "states": {
+      "good": 95,
+      "warning": 30,
+      "critical": 15
+    },
+    "format": "{capacity}% {icon}",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-alt": "{time} {icon}",
+    "format-icons": ["  ", "  ", "  ", "  ", "  "],
+    "tooltip": true
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-bluetooth": " {volume}%",
+    "format-muted": "󰝟 Muted",
+    "format-icons": {
+      "headphone": "",
+      "hands-free": "",
+      "headset": "",
+      "phone": "",
+      "portable": "",
+      "car": "",
+      "default": ["", ""]
+    },
+    "scroll-step": 5,
+    "on-click": "pavucontrol",
+    "on-click-right": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+    "tooltip": false
+  },
+
+  "cpu": {
+    "format": " {usage}%",
+    "interval": 5,
+    "tooltip": false
+  },
+
+  "memory": {
+    "format": "󰘚 {percentage}%",
+    "interval": 5,
+    "tooltip": false
+  },
+
+  "tray": {
+    "icon-size": 18,
+    "spacing": 8,
+    "reverse-direction": true
+  },
+
+  "custom/powermenu": {
+    "format": "⏻ ",
+    "tooltip": false,
+    "on-click": "wlogout --protocol layer-shell",
+    "on-click-right": "systemctl suspend",
+    "on-scroll-up": "brightnessctl set 5%+",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "network": {
+    "interface": "wlan0",
+    "format-wifi": " {essid} ({signalStrength}%)",
+    "format-ethernet": "󰈀 {ifname}",
+    "format-disconnected": "󰤭 Sin conexión",
+    "tooltip-format": "{ifname} {ipaddr}/{cidr}\nVelocidad: {bitrate}",
+    "max-length": 50
+  },
+"custom/cava": {
+  "exec": "~/.config/waybar/scripts/cava.sh",
+  "return-type": "json",
+  "format": "{}",
+  "interval": "once",
+  "restart-interval": 0
+}
+  
+}

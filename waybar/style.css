@@ -1,0 +1,127 @@
+/* === Paleta Catppuccin === */
+@define-color rosewater #f5e0dc;
+@define-color flamingo #f2cdcd;
+@define-color pink #f5c2e7;
+@define-color mauve #cba6f7;
+@define-color red #f38ba8;
+@define-color maroon #eba0ac;
+@define-color peach #fab387;
+@define-color yellow #f9e2af;
+@define-color green #a6e3a1;
+@define-color teal #94e2d5;
+@define-color sky #89dceb;
+@define-color sapphire #74c7ec;
+@define-color blue #89b4fa;
+@define-color lavender #b4befe;
+@define-color text #cdd6f4;
+@define-color subtext1 #bac2de;
+@define-color subtext0 #a6adc8;
+@define-color overlay2 #9399b2;
+@define-color overlay1 #7f849c;
+@define-color overlay0 #6c7086;
+@define-color surface2 #585b70;
+@define-color surface1 #45475a;
+@define-color surface0 #313244;
+@define-color base #1e1e2e;
+@define-color mantle #181825;
+@define-color crust #11111b;
+/* Fondo y estilo general de la barra */
+window#waybar {
+    background: rgba(20, 20, 20, 0.5); /* Transparencia */
+    border-radius: 12px;               /* Bordes redondeados */
+    padding: 4px;
+    margin: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Estilo para todos los módulos */
+.modules-left > widget,
+.modules-center > widget,
+.modules-right > widget {
+    background: transparent; /* Quita el fondo sólido */
+    border-radius: 12px;
+    padding: 4px 8px;
+}
+
+/* Módulos individuales con hover */
+.modules-left > widget:hover,
+.modules-center > widget:hover,
+.modules-right > widget:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Texto general */
+
+label {
+    color: #ffffff;
+    font-family: "Symbols Nerd Font", "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+}
+
+/* Íconos y etiquetas */
+#clock, #battery, #cpu, #memory, #network, #pulseaudio, #tray {
+    color: #ffffff;
+}
+
+/* Módulo de batería */
+#battery.charging {
+    color: #00ff99;
+}
+#battery.warning {
+    color: #ffcc00;
+}
+#battery.critical {
+    color: #ff4444;
+}
+
+/* Módulo de audio */
+#pulseaudio.muted {
+    color: #ff6666;
+}
+
+/* Espaciado entre módulos */
+.modules-left > widget:not(:last-child),
+.modules-center > widget:not(:last-child),
+.modules-right > widget:not(:last-child) {
+    margin-right: 6px;
+
+}
+/* === Estilos para el visualizador de audio (cava) === */
+#custom-cava {
+    background: transparent;
+    padding: 0 8px;
+    margin: 0 4px;
+    border-radius: 8px;
+    min-width: 60px;
+}
+
+#custom-cava chart {
+    background-color: transparent;
+    border: none;
+    border-radius: 4px;
+}
+
+#custom-cava chart bar {
+    min-width: 2px;
+    margin: 0 1px;
+    border-radius: 2px;
+    background-color: @lavender; /* Usando color de la paleta Catppuccin */
+}
+
+#custom-cava chart bar.value {
+    background-color: @lavender;
+}
+
+#custom-cava chart bar.empty {
+    background-color: rgba(180, 190, 254, 0.2); /* @lavender con transparencia */
+}
+
+/* Efecto hover para el visualizador */
+#custom-cava:hover {
+    background: rgba(180, 190, 254, 0.1); /* @lavender con transparencia */
+}
+
+/* Estado cuando no hay audio */
+#custom-cava.muted chart bar {
+    background-color: @surface1;
+}
